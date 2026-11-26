@@ -1,5 +1,5 @@
 {
-    "versao":  "1.0.0",
-    "instalador":  "https://github.com/gustavojose136/emissor-nfse-site/releases/download/v1.0.0/EmissorNfse-Instalador-1.0.0.exe",
-    "novidades":  "Primeira versão do app para Windows."
+    "versao":  "1.0.1",
+    "instalador":  "https://github.com/gustavojose136/emissor-nfse-site/releases/download/v1.0.1/EmissorNfse-Instalador-1.0.1.exe",
+    "novidades":  "Instalador 23% menor (55 MB) e atualização automática pelo site."
 }
