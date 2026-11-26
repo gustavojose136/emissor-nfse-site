@@ -82,6 +82,52 @@ if (nota) {
   }
 }
 
+// ------------------------------------------------------------------ o sistema por dentro (telas reais)
+
+const abas = [...document.querySelectorAll(".tour-item")];
+const janela = document.querySelector(".janela");
+const resumoMovel = document.querySelector("[data-resumo-movel]");
+
+function mostrarTela(aba, focar = false) {
+  const nome = aba.dataset.tela;
+  abas.forEach((a) => {
+    const ativa = a === aba;
+    a.setAttribute("aria-selected", String(ativa));
+    a.tabIndex = ativa ? 0 : -1;
+  });
+  janela.querySelectorAll("[data-tela-img]").forEach((img) => { img.hidden = img.dataset.telaImg !== nome; });
+  janela.dataset.telaAtual = nome;
+  janela.setAttribute("aria-labelledby", aba.id);
+  if (resumoMovel) resumoMovel.textContent = aba.querySelector(".tour-resumo").textContent;
+  if (focar) aba.focus();
+}
+
+if (janela && abas.length) {
+  abas.forEach((aba) => aba.addEventListener("click", () => mostrarTela(aba)));
+  // Setas do teclado andam entre as tarefas, como numa lista de abas.
+  document.querySelector(".tour-lista").addEventListener("keydown", (e) => {
+    const i = abas.indexOf(document.activeElement);
+    if (i < 0) return;
+    const passo = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (passo) { e.preventDefault(); mostrarTela(abas[(i + passo + abas.length) % abas.length], true); }
+    if (e.key === "Home") { e.preventDefault(); mostrarTela(abas[0], true); }
+    if (e.key === "End") { e.preventDefault(); mostrarTela(abas[abas.length - 1], true); }
+  });
+  mostrarTela(abas[0]);
+
+  // Clique na tela: abre em tamanho grande.
+  const ampliada = document.querySelector("[data-ampliada]");
+  document.querySelector("[data-ampliar]").addEventListener("click", () => {
+    const atual = janela.querySelector("[data-tela-img]:not([hidden])");
+    const img = ampliada.querySelector("img");
+    img.src = atual.src;
+    img.alt = atual.alt;
+    ampliada.showModal();
+  });
+  ampliada.querySelector("[data-fechar]").addEventListener("click", () => ampliada.close());
+  ampliada.addEventListener("click", (e) => { if (e.target === ampliada) ampliada.close(); });
+}
+
 // ------------------------------------------------------------------ conversa do plano Cloud
 
 const conversa = document.querySelector("[data-conversa]");

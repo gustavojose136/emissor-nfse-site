@@ -34,7 +34,7 @@
         <span>Emissor NFS-e</span>
       </a>
       <div class="links">
-        <a href="#recursos">Recursos</a>
+        <a href="#sistema">O sistema</a>
         <a href="#cloud">Cloud</a>
         <a href="#planos">Planos</a>
         <a href="#duvidas">Dúvidas</a>
@@ -125,6 +125,59 @@
       </div>
     </section>
 
+    <!-- ============================================================ o sistema por dentro -->
+    <section class="secao sistema" id="sistema">
+      <div class="secao-cabeca">
+        <h2 class="titulo-secao">Veja o emissor por dentro.</h2>
+        <p class="secao-sub">Telas reais do app para Windows. Escolha uma tarefa para ver como ela fica.</p>
+      </div>
+
+      <div class="tour">
+        <div class="tour-lista" role="tablist" aria-label="Telas do emissor" aria-orientation="vertical">
+          <button class="tour-item vidro" role="tab" id="aba-emitir" aria-controls="tela" aria-selected="true" data-tela="emitir">
+            <span class="tour-titulo">Emitir uma nota</span>
+            <span class="tour-resumo">Digite o CNPJ do cliente: nome, endereço e serviço vêm das notas anteriores. A prévia mostra a nota antes de ela valer.</span>
+          </button>
+          <button class="tour-item vidro" role="tab" id="aba-lote" aria-controls="tela" aria-selected="false" data-tela="lote">
+            <span class="tour-titulo">Enviar um lote</span>
+            <span class="tour-resumo">Uma planilha com até 2.000 notas. Só o valor é obrigatório; cada linha mostra se foi emitida ou o que corrigir.</span>
+          </button>
+          <button class="tour-item vidro" role="tab" id="aba-notas" aria-controls="tela" aria-selected="false" data-tela="notas">
+            <span class="tour-titulo">Acompanhar as notas</span>
+            <span class="tour-resumo">Todas as notas da empresa, emitidas aqui ou no portal, com busca, filtros por período e o total do mês.</span>
+          </button>
+          <button class="tour-item vidro" role="tab" id="aba-empresas" aria-controls="tela" aria-selected="false" data-tela="empresas">
+            <span class="tour-titulo">Cuidar das empresas</span>
+            <span class="tour-resumo">Um perfil por CNPJ, com o serviço de sempre, os impostos do regime e o certificado com a data de vencimento.</span>
+          </button>
+        </div>
+
+        <figure class="janela vidro vidro-forte" id="tela" role="tabpanel" aria-labelledby="aba-emitir">
+          <div class="janela-barra" aria-hidden="true">
+            <img src="img/icone.png" alt="" width="16" height="16">
+            <span class="janela-nome">Emissor NFS-e</span>
+            <span class="janela-botoes"><i></i><i></i><i></i></span>
+          </div>
+          <div class="janela-menu" aria-hidden="true"><span>Arquivo</span><span>Exibir</span><span>Opções</span><span>Ajuda</span></div>
+          <button class="janela-tela" type="button" data-ampliar aria-label="Ampliar a tela">
+            <img data-tela-img="emitir" src="img/telas/emitir.webp" width="1600" height="1000" alt="Tela Emitir: cliente Café Horizonte encontrado pelo CNPJ nas notas anteriores e prévia de uma nota de R$ 1.850,00 em produção">
+            <img data-tela-img="lote" src="img/telas/lote.webp" width="1600" height="831" loading="lazy" alt="Tela Em lote: envio da planilha e o lote de dezembro com 6 de 6 notas emitidas" hidden>
+            <img data-tela-img="notas" src="img/telas/notas.webp" width="1600" height="1000" loading="lazy" alt="Tela de notas: 8 notas emitidas, R$ 13.460,00 no período, com busca, filtros e PDF e XML de cada nota" hidden>
+            <img data-tela-img="empresas" src="img/telas/empresas.webp" width="1600" height="700" loading="lazy" alt="Tela de perfis: duas empresas, uma com o certificado pronto e válido" hidden>
+          </button>
+          <!-- O resultado de verdade de uma emissão, por cima da tela Emitir. -->
+          <img class="janela-resultado vidro-claro" data-resultado src="img/telas/emitida.webp" width="1200" height="232" loading="lazy" alt="Resultado: NFS-e emitida, com Abrir PDF, Baixar PDF, Baixar XML e a chave de acesso">
+        </figure>
+        <p class="tour-resumo-movel" data-resumo-movel></p>
+      </div>
+      <p class="tour-nota">Dados fictícios. Clique na tela para ver em tamanho grande.</p>
+    </section>
+
+    <dialog class="ampliada" data-ampliada aria-label="Tela ampliada">
+      <img alt="">
+      <button type="button" class="botao botao-claro botao-pequeno" data-fechar>Fechar</button>
+    </dialog>
+
     <!-- ============================================================ recursos -->
     <section class="secao recursos" id="recursos">
       <div class="secao-cabeca">
@@ -136,19 +189,19 @@
         <div class="grupo">
           <h3>Emitir</h3>
           <ul>
-            <li><strong>Cliente pelo CNPJ.</strong> Digite o CNPJ e o nome e o endereço vêm da Receita.</li>
-            <li><strong>Serviço que se repete.</strong> Descrição, código e tributação vêm da última nota daquele cliente.</li>
-            <li><strong>Notas em lote.</strong> Envie uma planilha com dezenas de notas e acompanhe cada uma.</li>
-            <li><strong>Prévia antes de enviar.</strong> Você vê a nota pronta e confirma antes de ela valer.</li>
+            <li><strong>Cliente pelo CNPJ.</strong> Nome e endereço vêm das suas notas anteriores ou da Receita Federal.</li>
+            <li><strong>Impostos pelo regime.</strong> MEI, Simples ou fora do Simples: ISS, retenções e tributos já vêm preenchidos.</li>
+            <li><strong>Produção ou teste.</strong> Um clique troca para a produção restrita, sem valor fiscal, para treinar.</li>
+            <li><strong>Confira o XML.</strong> Se quiser, veja a DPS assinada antes de enviar.</li>
           </ul>
         </div>
         <div class="grupo">
           <h3>Organizar</h3>
           <ul>
-            <li><strong>Todas as suas notas.</strong> XML e DANFSe guardados no computador, prontos para o contador.</li>
-            <li><strong>Várias empresas.</strong> Um perfil para cada CNPJ, cada um com seu certificado.</li>
-            <li><strong>Consulta no Sistema Nacional.</strong> Busque notas emitidas e recebidas pela chave.</li>
-            <li><strong>Salvar e imprimir.</strong> PDF e XML onde você escolher, com um clique.</li>
+            <li><strong>Notas do Sistema Nacional.</strong> Puxa também as notas emitidas pelo portal e as que você recebeu.</li>
+            <li><strong>PDF e XML de cada nota.</strong> Com nome que faz sentido, salvos onde você escolher.</li>
+            <li><strong>Cancelamento.</strong> Cancele uma nota emitida pela própria tela, informando o motivo.</li>
+            <li><strong>Lote com correção.</strong> Linha com erro? Corrija na tela ou baixe a planilha de erros e reenvie.</li>
           </ul>
         </div>
         <div class="grupo">
@@ -157,7 +210,7 @@
             <li><strong>Numeração sem repetir.</strong> O número da DPS nunca é reaproveitado, nem se a internet cair.</li>
             <li><strong>Backup todo dia.</strong> Uma cópia dos seus dados em Documentos, guardando as 14 últimas.</li>
             <li><strong>Só no seu computador.</strong> Nada fica exposto na rede; o certificado não sai da sua máquina.</li>
-            <li><strong>Atualiza sozinho.</strong> Quando sair versão nova, o emissor avisa e se atualiza.</li>
+            <li><strong>Atualiza sozinho.</strong> Quando sai versão nova, o emissor avisa e se atualiza.</li>
           </ul>
         </div>
       </div>
