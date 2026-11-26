@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emissor NFS-e: nota fiscal de serviço em segundos, no Windows ou pelo WhatsApp</title>
+  <meta name="description" content="Emita NFS-e pelo Sistema Nacional direto do seu computador. App para Windows gratuito, com lotes, backup e consulta de notas. Em breve: plano Cloud com emissão pelo WhatsApp.">
+  <meta name="theme-color" content="#061A57">
+  <meta property="og:title" content="Emissor NFS-e">
+  <meta property="og:description" content="Nota fiscal de serviço em segundos. App para Windows e, em breve, emissão pelo WhatsApp.">
+  <meta property="og:image" content="img/icone-256.png">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Luzes que o vidro refrata: ficam atrás de tudo e se movem devagar. -->
+  <div class="luzes" aria-hidden="true">
+    <span class="luz luz-a"></span>
+    <span class="luz luz-b"></span>
+    <span class="luz luz-c"></span>
+    <span class="luz luz-d"></span>
+  </div>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <nav class="barra vidro" aria-label="Principal">
+      <a class="marca" href="#inicio" aria-label="Emissor NFS-e, início">
+        <img src="img/icone.png" alt="" width="30" height="30">
+        <span>Emissor NFS-e</span>
+      </a>
+      <div class="links">
+        <a href="#recursos">Recursos</a>
+        <a href="#cloud">Cloud</a>
+        <a href="#planos">Planos</a>
+        <a href="#duvidas">Dúvidas</a>
+      </div>
+      <a class="botao botao-claro botao-pequeno" href="#baixar">Baixar</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============================================================ abertura -->
+    <section class="abertura" id="inicio">
+      <div class="abertura-texto">
+        <h1 class="titulo-grande">Nota fiscal de serviço, emitida em segundos.</h1>
+        <p class="abertura-sub">
+          O Emissor NFS-e envia suas notas direto ao Sistema Nacional da NFS-e, do seu computador.
+          Sem portal travando, sem digitar o mesmo cliente toda vez.
+        </p>
+        <div class="acoes">
+          <a class="botao botao-claro" href="https://github.com/gustavojose136/emissor-nfse-site/releases/download/v1.0.0/EmissorNfse-Instalador-1.0.0.exe" data-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+            Baixar para Windows
+          </a>
+          <a class="botao botao-vidro" href="#cloud">Conhecer o plano Cloud</a>
+        </div>
+        <ul class="ficha" aria-label="Sobre o download">
+          <li>Grátis</li>
+          <li>Windows 10 e 11</li>
+          <li data-versao-texto>Versão 1.0.0</li>
+          <li data-tamanho-texto>72 MB</li>
+        </ul>
+      </div>
+
+      <!-- A nota que se monta sozinha: o momento principal da página. -->
+      <figure class="nota-palco" aria-label="Exemplo de nota fiscal sendo emitida">
+        <div class="nota vidro vidro-forte" data-nota data-estado="vazia">
+          <div class="nota-brilho" aria-hidden="true"></div>
+          <div class="nota-cabeca">
+            <div>
+              <p class="nota-tipo">Nota fiscal de serviço eletrônica</p>
+              <p class="nota-numero">DPS nº <span data-numero>148</span></p>
+            </div>
+            <span class="nota-ambiente">Produção</span>
+          </div>
+
+          <dl class="nota-campos">
+            <div class="campo" style="--i:0">
+              <dt>Prestador</dt>
+              <dd>Studio Aurora Design <small>MEI</small></dd>
+            </div>
+            <div class="campo" style="--i:1">
+              <dt>Tomador</dt>
+              <dd>Café Horizonte Ltda <small>12.345.678/0001-90</small></dd>
+            </div>
+            <div class="campo" style="--i:2">
+              <dt>Serviço</dt>
+              <dd>Criação de identidade visual e manual da marca</dd>
+            </div>
+            <div class="campo campo-valor" style="--i:3">
+              <dt>Valor</dt>
+              <dd><span data-valor>R$ 0,00</span></dd>
+            </div>
+          </dl>
+
+          <div class="nota-selo" data-selo>
+            <span class="selo-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></svg>
+            </span>
+            <div>
+              <p class="selo-titulo">Autorizada</p>
+              <p class="selo-chave" data-chave>Chave 4216 2062 0261 1260 0014 8000 0000 0148</p>
+            </div>
+          </div>
+        </div>
+        <button class="repetir" type="button" data-repetir hidden>Emitir outra</button>
+      </figure>
+    </section>
+
+    <!-- ============================================================ faixa -->
+    <section class="faixa" aria-label="Integração">
+      <div class="faixa-trilho vidro">
+        <p>Conectado ao <strong>Sistema Nacional da NFS-e</strong></p>
+        <ul>
+          <li>Produção e produção restrita</li>
+          <li>Certificado digital A1</li>
+          <li>DANFSe em PDF</li>
+          <li>MEI, Simples Nacional e demais regimes</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================ recursos -->
+    <section class="secao recursos" id="recursos">
+      <div class="secao-cabeca">
+        <h2 class="titulo-secao">Tudo o que você faz no portal, sem o portal.</h2>
+        <p class="secao-sub">Um programa de verdade no seu Windows: abre rápido, guarda seus clientes e cuida da numeração por você.</p>
+      </div>
+
+      <div class="recursos-folha vidro">
+        <div class="grupo">
+          <h3>Emitir</h3>
+          <ul>
+            <li><strong>Cliente pelo CNPJ.</strong> Digite o CNPJ e o nome e o endereço vêm da Receita.</li>
+            <li><strong>Serviço que se repete.</strong> Descrição, código e tributação vêm da última nota daquele cliente.</li>
+            <li><strong>Notas em lote.</strong> Envie uma planilha com dezenas de notas e acompanhe cada uma.</li>
+            <li><strong>Prévia antes de enviar.</strong> Você vê a nota pronta e confirma antes de ela valer.</li>
+          </ul>
+        </div>
+        <div class="grupo">
+          <h3>Organizar</h3>
+          <ul>
+            <li><strong>Todas as suas notas.</strong> XML e DANFSe guardados no computador, prontos para o contador.</li>
+            <li><strong>Várias empresas.</strong> Um perfil para cada CNPJ, cada um com seu certificado.</li>
+            <li><strong>Consulta no Sistema Nacional.</strong> Busque notas emitidas e recebidas pela chave.</li>
+            <li><strong>Salvar e imprimir.</strong> PDF e XML onde você escolher, com um clique.</li>
+          </ul>
+        </div>
+        <div class="grupo">
+          <h3>Proteger</h3>
+          <ul>
+            <li><strong>Numeração sem repetir.</strong> O número da DPS nunca é reaproveitado, nem se a internet cair.</li>
+            <li><strong>Backup todo dia.</strong> Uma cópia dos seus dados em Documentos, guardando as 14 últimas.</li>
+            <li><strong>Só no seu computador.</strong> Nada fica exposto na rede; o certificado não sai da sua máquina.</li>
+            <li><strong>Atualiza sozinho.</strong> Quando sair versão nova, o emissor avisa e se atualiza.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ cloud -->
+    <section class="secao cloud" id="cloud">
+      <div class="cloud-texto">
+        <p class="selo-breve">Em breve</p>
+        <h2 class="titulo-secao">Emita pelo WhatsApp. De qualquer lugar.</h2>
+        <p class="secao-sub">
+          No plano Cloud, o emissor roda nos nossos servidores. Mande uma mensagem com o cliente e o valor,
+          confirme, e a nota sai autorizada, com o PDF na própria conversa.
+        </p>
+        <ul class="lista-check">
+          <li>Emitir, repetir a última nota e consultar pelo WhatsApp</li>
+          <li>Acesso pelo navegador, no computador ou no celular</li>
+          <li>Equipe com cargos e permissões, e registro de quem fez o quê</li>
+          <li>Várias empresas na mesma conta, cada uma com seu certificado</li>
+          <li>Notas e certificados guardados com criptografia e backup diário</li>
+        </ul>
+        <a class="botao botao-claro" href="#planos">Entrar na lista de espera</a>
+      </div>
+
+      <figure class="celular vidro vidro-forte" aria-label="Exemplo de conversa emitindo uma nota pelo WhatsApp">
+        <div class="celular-topo">
+          <img src="img/icone.png" alt="" width="34" height="34">
+          <div>
+            <p class="celular-nome">Emissor NFS-e</p>
+            <p class="celular-status" data-status>online</p>
+          </div>
+        </div>
+        <ol class="conversa" data-conversa aria-live="off">
+          <li class="msg eu">Emitir nota para o Café Horizonte</li>
+          <li class="msg bot">Achei! <b>Café Horizonte Ltda</b>, 12.345.678/0001-90. Mesmo serviço da última nota: <i>identidade visual</i>?</li>
+          <li class="msg eu">Sim, valor 1.850</li>
+          <li class="msg bot">Confere: <b>R$ 1.850,00</b> em produção. Posso emitir?</li>
+          <li class="msg eu">Pode</li>
+          <li class="msg bot msg-ok">
+            <span class="msg-ok-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></svg></span>
+            Nota autorizada! DPS nº 149.
+            <span class="anexo">DANFSe-149.pdf</span>
+          </li>
+        </ol>
+        <div class="digitando" data-digitando aria-hidden="true"><span></span><span></span><span></span></div>
+      </figure>
+    </section>
+
+    <!-- ============================================================ planos -->
+    <section class="secao planos" id="planos">
+      <div class="secao-cabeca secao-cabeca-centro">
+        <h2 class="titulo-secao">Escolha como emitir.</h2>
+        <p class="secao-sub">Comece hoje no Windows. Quando quiser emitir de qualquer lugar, venha para o Cloud.</p>
+      </div>
+
+      <div class="planos-par">
+        <article class="plano vidro">
+          <h3>Desktop</h3>
+          <p class="plano-para">Para quem emite do próprio computador.</p>
+          <p class="preco"><span class="preco-valor">Grátis</span></p>
+          <ul class="lista-check">
+            <li>Emissão avulsa e em lote</li>
+            <li>Várias empresas e certificados</li>
+            <li>Consulta e download de notas</li>
+            <li>Backup diário e atualização automática</li>
+            <li>Um usuário, no seu Windows</li>
+          </ul>
+          <a class="botao botao-vidro botao-largo" href="https://github.com/gustavojose136/emissor-nfse-site/releases/download/v1.0.0/EmissorNfse-Instalador-1.0.0.exe" data-download>Baixar para Windows</a>
+        </article>
+
+        <article class="plano plano-destaque vidro vidro-forte">
+          <p class="selo-breve">Em breve</p>
+          <h3>Cloud</h3>
+          <p class="plano-para">Para quem emite na rua, em equipe ou para vários clientes.</p>
+          <p class="preco"><span class="preco-valor">Lista de espera</span></p>
+          <ul class="lista-check">
+            <li>Tudo do Desktop</li>
+            <li>Emissão pelo WhatsApp</li>
+            <li>Acesso pelo navegador e pelo celular</li>
+            <li>Equipe, cargos e auditoria</li>
+            <li>Servidores com backup e criptografia</li>
+          </ul>
+          <a class="botao botao-claro botao-largo" data-espera href="mailto:contato@seudominio.com.br?subject=Lista%20de%20espera%20do%20plano%20Cloud">Entrar na lista de espera</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ instalar -->
+    <section class="secao instalar" id="baixar">
+      <div class="secao-cabeca">
+        <h2 class="titulo-secao">Instale em três passos.</h2>
+        <p class="secao-sub">Não precisa ser administrador do computador, e seus dados ficam com você.</p>
+      </div>
+      <ol class="passos">
+        <li class="passo vidro">
+          <span class="passo-n" aria-hidden="true">1</span>
+          <h3>Baixe o instalador</h3>
+          <p>Um arquivo de cerca de <span data-tamanho-texto>72 MB</span>. Funciona no Windows 10 e no 11.</p>
+          <a class="botao botao-claro botao-pequeno" href="https://github.com/gustavojose136/emissor-nfse-site/releases/download/v1.0.0/EmissorNfse-Instalador-1.0.0.exe" data-download>Baixar agora</a>
+        </li>
+        <li class="passo vidro">
+          <span class="passo-n" aria-hidden="true">2</span>
+          <h3>Abra e avance</h3>
+          <p>Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p>
+        </li>
+        <li class="passo vidro">
+          <span class="passo-n" aria-hidden="true">3</span>
+          <h3>Cadastre sua empresa</h3>
+          <p>Informe o CNPJ e o certificado A1. Já usava o emissor em outra pasta? Ele oferece importar seus dados.</p>
+        </li>
+      </ol>
+      <p class="verificacao" data-verificacao hidden>
+        Conferência do arquivo (SHA-256): <code data-sha></code>
+      </p>
+    </section>
+
+    <!-- ============================================================ dúvidas -->
+    <section class="secao duvidas" id="duvidas">
+      <h2 class="titulo-secao">Dúvidas frequentes</h2>
+      <div class="perguntas">
+        <details class="pergunta vidro">
+          <summary>Preciso de certificado digital?</summary>
+          <p>Sim. O Sistema Nacional da NFS-e exige um certificado A1 (arquivo .pfx) da empresa que emite. O emissor guarda a senha protegida pelo próprio Windows.</p>
+        </details>
+        <details class="pergunta vidro">
+          <summary>Funciona para MEI?</summary>
+          <p>Sim. MEI, Simples Nacional e empresas fora do Simples. O emissor preenche os campos de tributação conforme o regime de cada empresa.</p>
+        </details>
+        <details class="pergunta vidro">
+          <summary>Dá para testar sem emitir nota de verdade?</summary>
+          <p>Dá. Troque para "Produção restrita" no topo da tela: é o ambiente de testes do Sistema Nacional, e as notas não têm valor fiscal.</p>
+        </details>
+        <details class="pergunta vidro">
+          <summary>Meus dados vão para algum servidor?</summary>
+          <p>No Desktop, não. Notas, clientes e certificado ficam no seu computador, e o emissor só conversa com o Sistema Nacional da NFS-e. No Cloud, ficam nos nossos servidores, com criptografia e backup.</p>
+        </details>
+        <details class="pergunta vidro">
+          <summary>E se eu trocar de computador?</summary>
+          <p>Leve o último backup (fica em Documentos › Emissor NFS-e › Backups), instale o emissor no computador novo e use Arquivo › Importar dados.</p>
+        </details>
+        <details class="pergunta vidro">
+          <summary>Quando o plano Cloud fica pronto?</summary>
+          <p>A emissão pelo WhatsApp já está em testes. Entre na lista de espera para ser avisado primeiro e ganhar acesso antecipado.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================ chamada final -->
+    <section class="secao final">
+      <div class="final-painel vidro vidro-forte">
+        <img src="img/icone.png" alt="" width="88" height="88">
+        <h2 class="titulo-secao">Sua próxima nota pode sair em segundos.</h2>
+        <div class="acoes acoes-centro">
+          <a class="botao botao-claro" href="https://github.com/gustavojose136/emissor-nfse-site/releases/download/v1.0.0/EmissorNfse-Instalador-1.0.0.exe" data-download>Baixar para Windows</a>
+          <a class="botao botao-vidro" href="#cloud">Conhecer o plano Cloud</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-linha">
+      <a class="marca" href="#inicio">
+        <img src="img/icone.png" alt="" width="24" height="24">
+        <span>Emissor NFS-e</span>
+      </a>
+      <p data-versao-rodape>Versão 1.0.0 para Windows</p>
+    </div>
+    <p class="aviso-legal">
+      O Emissor NFS-e não é um serviço do governo. Ele envia as notas pela API pública do Sistema Nacional da NFS-e,
+      usando o certificado digital da sua empresa. WhatsApp é marca de seus respectivos donos.
+    </p>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>

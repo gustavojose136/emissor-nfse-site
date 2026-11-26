@@ -1,0 +1,2 @@
+# O instalador é grande (~70 MB): vai para a hospedagem, não para o git. Gere com tools/atualizar-download.ps1.
+downloads/*.exe
